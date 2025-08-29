@@ -1,0 +1,99 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-capability",
+  "description": "Capability for the main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:path:default",
+    "core:event:default",
+    "core:window:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-title",
+    "core:window:allow-set-size",
+    "core:window:allow-set-position",
+    "core:window:allow-set-fullscreen",
+    "core:window:allow-set-theme",
+    "core:window:allow-minimize",
+    "core:window:allow-close",
+    "core:window:allow-destroy",
+    "core:app:default",
+    "core:app:allow-set-app-theme",
+    "core:resources:default",
+    "core:menu:default",
+    "core:tray:default",
+    {
+      "identifier": "http:default",
+      "allow": [
+        {
+          "name": "https",
+          "url": "https://*"
+        },
+        {
+          "name": "http",
+          "url": "http://*"
+        }
+      ]
+    },
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "os:allow-arch",
+    "os:allow-os-type",
+    "os:allow-version",
+    "os:allow-platform",
+    "store:default",
+    "store:allow-clear",
+    "store:allow-get",
+    "store:allow-set",
+    "store:allow-save",
+    "store:allow-get-store",
+    "updater:default",
+    "notification:default",
+    "clipboard-manager:default",
+    "clipboard-manager:allow-write-text",
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [
+        {
+          "name": "run-git-add",
+          "cmd": "git",
+          "args": ["add", { "validator": "*" }]
+        },
+        {
+          "name": "run-git-commit",
+          "cmd": "git",
+          "args": ["commit", "-m", { "validator": "*" }]
+        },
+        {
+          "name": "run-git-revlist",
+          "cmd": "git",
+          "args": ["rev-list", "--count", "--left-right", { "validator": "*" }]
+        },
+        {
+          "name": "run-git-remote",
+          "cmd": "git",
+          "args": ["remote", "-v"]
+        },
+        {
+          "name": "run-git-fetch",
+          "cmd": "git",
+          "args": ["fetch", "--prune"]
+        },
+        {
+          "name": "run-git-pull",
+          "cmd": "git",
+          "args": ["pull", "--ff-only"]
+        },
+        {
+          "name": "run-git-push",
+          "cmd": "git",
+          "args": ["push"]
+        },
+        {
+          "name": "run-git-diff",
+          "cmd": "git",
+          "args": ["diff", "--name-only", { "validator": "*" }]
+        }
+      ]
+    }
+  ]
+}

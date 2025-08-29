@@ -1,0 +1,3 @@
+[submodule "third-party/cline"]
+	path = third-party/cline
+	url = https://github.com/cline/cline.git
